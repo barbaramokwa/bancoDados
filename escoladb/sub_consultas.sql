@@ -182,3 +182,13 @@ where id_curso in (
 );
 
 -- 10. liste os alunos cadastrados no curso com maior carga horaria
+SELECT * FROM Alunos
+WHERE id_aluno IN (
+    SELECT id_aluno 
+    FROM Matriculas 
+    WHERE id_curso IN (
+        SELECT id_curso 
+        FROM Cursos 
+        WHERE carga_horaria = (SELECT MAX(carga_horaria) FROM Cursos)
+    )
+);
